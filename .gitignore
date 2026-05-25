@@ -1,0 +1,27 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Variáveis de ambiente
+.env
+.env.local
+
+# Chaves e credenciais
+*.pem
+*.key
+*.ppk
+
+# Dependências
+node_modules/
+
+# Editor
+.vscode/
+.idea/
+
+# Backups
+*.bak
+*.tmp
