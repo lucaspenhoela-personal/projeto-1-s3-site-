@@ -1,5 +1,7 @@
 # Projeto 1 — Site Estático em S3 + CloudFront
 
+[![Deploy](https://github.com/lucaspenhoela-personal/static-site-s3-cloudfront/actions/workflows/deploy.yml/badge.svg)](https://github.com/lucaspenhoela-personal/static-site-s3-cloudfront/actions/workflows/deploy.yml)
+
 Hospedagem de site estático na AWS com distribuição global via CDN, HTTPS automático e custo zero.
 
 **Status:** Concluído · **Cloud:** AWS · **Custo:** $0

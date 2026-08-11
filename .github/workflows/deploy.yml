@@ -1,0 +1,39 @@
+name: Deploy do portfólio para S3 + CloudFront
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'site/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # necessário para obter o token OIDC
+  contents: read    # necessário para o checkout
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar credenciais AWS via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::891377268578:role/GitHubActionsDeployRole
+          aws-region: us-east-1
+
+      # Sem --delete de propósito: o bucket também serve a página interativa
+      # em /aws-landing-zone-ai-review/, que não vive neste repositório.
+      # Um sync espelhado apagaria aquela pasta a cada deploy.
+      - name: Sincronizar arquivos com o bucket S3
+        run: |
+          aws s3 sync ./site s3://portfolio-lucaspenhoela-2026
+
+      - name: Invalidar cache do CloudFront
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id E2GWKNOYLCBV60 \
+            --paths "/*"
