@@ -3,16 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfólio de Lucas Ribeiro Penhoela - Cloud Administrator focado em AWS, Linux e automação com Terraform">
-    <title>Lucas Ribeiro Penhoela | Cloud Administrator</title>
+    <meta name="description" content="Portfólio de Lucas Ribeiro Penhoela - Cloud e DevOps com AWS, Terraform, Kubernetes, Python e automação Linux. 10 projetos práticos com infraestrutura versionada.">
+    <meta name="author" content="Lucas Ribeiro Penhoela">
+    <title>Lucas Ribeiro Penhoela | Cloud &amp; DevOps</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lucas Ribeiro Penhoela | Cloud &amp; DevOps">
+    <meta property="og:description" content="AWS, Terraform, Kubernetes e automação Linux — 10 projetos práticos com infraestrutura versionada em Git.">
+    <meta property="og:url" content="https://ddwy83wd54lne.cloudfront.net/">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23232f3e'/%3E%3Ctext x='50' y='70' font-size='58' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23ff9900'%3EL%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
         <div class="header-content">
             <h1>Lucas Ribeiro Penhoela</h1>
-            <p class="subtitle">Cloud Administrator</p>
-            <p class="tagline">AWS · Linux · Terraform · Automação</p>
+            <p class="subtitle">Cloud &amp; DevOps</p>
+            <p class="tagline">AWS · Terraform · Kubernetes · Linux · Python</p>
             <nav class="contact-links">
                 <a href="https://github.com/lucaspenhoela-personal" target="_blank" rel="noopener" class="contact-btn">
                     <span class="icon">⚡</span> GitHub
@@ -20,7 +28,15 @@
                 <a href="https://www.linkedin.com/in/lucas-ribeiro-penhoela-a4b429258" target="_blank" rel="noopener" class="contact-btn">
                     <span class="icon">💼</span> LinkedIn
                 </a>
+                <a href="#projetos" class="contact-btn">
+                    <span class="icon">📦</span> Projetos
+                </a>
             </nav>
+            <ul class="stats">
+                <li><strong>10</strong><span>projetos públicos</span></li>
+                <li><strong>IaC</strong><span>Terraform &amp; Bash</span></li>
+                <li><strong>$0</strong><span>custo recorrente</span></li>
+            </ul>
         </div>
     </header>
 
@@ -33,8 +49,11 @@
                 escaláveis, seguras e versionadas via código (Infrastructure as Code).
             </p>
             <p>
-                Atualmente expandindo competências em arquiteturas serverless, monitoramento
-                proativo e práticas DevOps.
+                O portfólio abaixo cobre desde provisionamento com Terraform e pipelines CI/CD
+                com autenticação OIDC até arquiteturas serverless, orquestração com Kubernetes,
+                observabilidade e auditoria automatizada de custos e segurança (FinOps e
+                Compliance). Todos os projetos são reprodutíveis, documentados com as decisões
+                técnicas por trás de cada escolha e desenhados para rodar dentro do Free Tier.
             </p>
         </section>
 
@@ -42,98 +61,228 @@
             <h2>Tecnologias</h2>
             <div class="skill-grid">
                 <div class="skill-card">
-                    <h3>Cloud</h3>
+                    <h3>Cloud (AWS)</h3>
                     <ul>
-                        <li>AWS EC2, S3, IAM</li>
-                        <li>CloudFront, CloudWatch</li>
-                        <li>VPC, Security Groups</li>
-                        <li>SNS, Lambda</li>
+                        <li>EC2, S3, VPC, IAM</li>
+                        <li>ALB, Auto Scaling, RDS</li>
+                        <li>Lambda, API Gateway, DynamoDB</li>
+                        <li>CloudFront, CloudWatch, SNS</li>
+                        <li>Organizations, SCPs, Identity Center</li>
                     </ul>
                 </div>
                 <div class="skill-card">
-                    <h3>Infraestrutura</h3>
+                    <h3>Infra &amp; IaC</h3>
                     <ul>
-                        <li>Terraform (IaC)</li>
-                        <li>Linux (Ubuntu)</li>
-                        <li>Nginx</li>
-                        <li>Bash scripting</li>
+                        <li>Terraform (módulos, environments)</li>
+                        <li>Linux (Ubuntu), Nginx</li>
+                        <li>Bash scripting, systemd, cron</li>
+                        <li>Docker</li>
+                        <li>Kubernetes, Kustomize, HPA</li>
                     </ul>
                 </div>
                 <div class="skill-card">
-                    <h3>DevOps</h3>
+                    <h3>DevOps &amp; Automação</h3>
                     <ul>
                         <li>Git / GitHub</li>
-                        <li>CI/CD básico</li>
-                        <li>Monitoring & Logs</li>
-                        <li>systemd, cron</li>
+                        <li>GitHub Actions (CI/CD, OIDC)</li>
+                        <li>Python + boto3</li>
+                        <li>Observabilidade, logs e alertas</li>
+                        <li>FinOps e Well-Architected Review</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <section class="projects">
+        <section class="projects" id="projetos">
             <h2>Projetos do Portfólio</h2>
+            <p class="section-intro">
+                Dez projetos públicos, do provisionamento básico à plataforma multi-conta.
+                Cada repositório traz arquitetura, decisões técnicas e os problemas enfrentados.
+            </p>
 
-            <article class="project-card">
-                <div class="project-header">
-                    <h3>Site Estático em S3 + CloudFront</h3>
-                    <span class="status status-done">Concluído</span>
-                </div>
-                <p>Hospedagem de site estático na AWS com distribuição global via CDN e HTTPS. Este próprio portfólio está hospedado dessa forma.</p>
-                <div class="tech-tags">
-                    <span class="tag">AWS S3</span>
-                    <span class="tag">CloudFront</span>
-                    <span class="tag">IAM</span>
-                    <span class="tag">AWS CLI</span>
-                </div>
-                <a href="https://github.com/lucaspenhoela-personal/projeto-1-s3-site" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
-            </article>
+            <div class="project-grid">
+                <article class="project-card">
+                    <div class="project-header">
+                        <h3>Landing Zone Multi-Conta + Review por IA</h3>
+                        <span class="status status-done">Concluído</span>
+                    </div>
+                    <p>Plataforma multi-conta com AWS Organizations, OUs, guardrails via SCPs e IAM Identity Center. Um motor em Python lê o inventário por chamadas read-only e gera uma revisão contra os 6 pilares do Well-Architected, com riscos priorizados.</p>
+                    <div class="tech-tags">
+                        <span class="tag">Organizations</span>
+                        <span class="tag">SCPs</span>
+                        <span class="tag">Identity Center</span>
+                        <span class="tag">Terraform</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">boto3</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://github.com/lucaspenhoela-personal/aws-landing-zone-ai-review" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
+                        <a href="aws-landing-zone-ai-review/index.html" class="project-link project-link-demo">Página interativa →</a>
+                    </div>
+                </article>
 
-            <article class="project-card">
-                <div class="project-header">
-                    <h3>Servidor Linux com Automação Bash</h3>
-                    <span class="status status-done">Concluído</span>
-                </div>
-                <p>Provisionamento automatizado de servidor Nginx em EC2 via script bash, com healthcheck via cron e logs centralizados.</p>
-                <div class="tech-tags">
-                    <span class="tag">EC2</span>
-                    <span class="tag">Ubuntu</span>
-                    <span class="tag">Bash</span>
-                    <span class="tag">Nginx</span>
-                    <span class="tag">systemd</span>
-                </div>
-                <a href="https://github.com/lucaspenhoela-personal/projeto-2-ec2-automacao" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
-            </article>
+                <article class="project-card">
+                    <div class="project-header">
+                        <h3>VPC 3-Tier em Terraform</h3>
+                        <span class="status status-done">Concluído</span>
+                    </div>
+                    <p>Rede de três camadas completa em Terraform modularizado: subnets públicas e privadas em múltiplas AZs, ALB, Auto Scaling Group de EC2 e RDS na camada de dados, com separação por environments.</p>
+                    <div class="tech-tags">
+                        <span class="tag">Terraform</span>
+                        <span class="tag">VPC</span>
+                        <span class="tag">ALB</span>
+                        <span class="tag">Auto Scaling</span>
+                        <span class="tag">RDS</span>
+                        <span class="tag">Multi-AZ</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://github.com/lucaspenhoela-personal/aws-vpc-3tier-terraform" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
+                    </div>
+                </article>
 
-            <article class="project-card">
-                <div class="project-header">
-                    <h3>Infraestrutura como Código com Terraform</h3>
-                    <span class="status status-done">Concluído</span>
-                </div>
-                <p>Toda a infraestrutura do projeto anterior descrita em Terraform (HCL), com variables, outputs e workflow init/plan/apply/destroy.</p>
-                <div class="tech-tags">
-                    <span class="tag">Terraform</span>
-                    <span class="tag">HCL</span>
-                    <span class="tag">AWS Provider</span>
-                    <span class="tag">IaC</span>
-                </div>
-                <a href="https://github.com/lucaspenhoela-personal/projeto-3-terraform" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
-            </article>
+                <article class="project-card">
+                    <div class="project-header">
+                        <h3>AWS Guardian — FinOps &amp; Compliance</h3>
+                        <span class="status status-done">Concluído</span>
+                    </div>
+                    <p>Auditor automatizado em Python que varre a conta AWS buscando desperdício de custo (recursos órfãos, volumes e IPs ociosos) e desvios de segurança, gerando relatório priorizado. Roda com política IAM de permissão mínima.</p>
+                    <div class="tech-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">boto3</span>
+                        <span class="tag">FinOps</span>
+                        <span class="tag">IAM</span>
+                        <span class="tag">Compliance</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://github.com/lucaspenhoela-personal/aws-guardian" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
+                    </div>
+                </article>
 
-            <article class="project-card">
-                <div class="project-header">
-                    <h3>Monitoramento e Alertas com CloudWatch</h3>
-                    <span class="status status-done">Concluído</span>
-                </div>
-                <p>Métricas customizadas (CPU, RAM, disco), logs centralizados do Nginx, alarmes por email via SNS e dashboard customizado.</p>
-                <div class="tech-tags">
-                    <span class="tag">CloudWatch</span>
-                    <span class="tag">SNS</span>
-                    <span class="tag">IAM Roles</span>
-                    <span class="tag">CloudWatch Agent</span>
-                </div>
-                <a href="https://github.com/lucaspenhoela-personal/projeto-4-monitoramento" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
-            </article>
+                <article class="project-card">
+                    <div class="project-header">
+                        <h3>API em Kubernetes com Kustomize</h3>
+                        <span class="status status-done">Concluído</span>
+                    </div>
+                    <p>API FastAPI com Redis empacotada para Kubernetes usando Kustomize (base + overlays por ambiente), HPA para escala automática, Ingress e pipeline de CI que sobe um cluster kind e roda smoke test a cada push.</p>
+                    <div class="tech-tags">
+                        <span class="tag">Kubernetes</span>
+                        <span class="tag">Kustomize</span>
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">Redis</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">HPA</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://github.com/lucaspenhoela-personal/k8s-fastapi-kustomize" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-header">
+                        <h3>Pipeline CI/CD com OIDC</h3>
+                        <span class="status status-done">Concluído</span>
+                    </div>
+                    <p>Deploy automatizado para S3 via GitHub Actions autenticando por OIDC — sem access keys de longa duração no repositório. O workflow assume uma role IAM temporária a cada execução.</p>
+                    <div class="tech-tags">
+                        <span class="tag">GitHub Actions</span>
+                        <span class="tag">OIDC</span>
+                        <span class="tag">IAM</span>
+                        <span class="tag">S3</span>
+                        <span class="tag">CI/CD</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://github.com/lucaspenhoela-personal/site-cicd" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
+                        <a href="http://site-cicd-lucasribeiro.s3-website-us-east-1.amazonaws.com/" target="_blank" rel="noopener" class="project-link project-link-demo">Demo ao vivo →</a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-header">
+                        <h3>API REST Serverless</h3>
+                        <span class="status status-done">Concluído</span>
+                    </div>
+                    <p>API de tarefas sem servidor com AWS Lambda, API Gateway e DynamoDB, incluindo definição de infraestrutura e testes. Estudo prático de arquitetura serverless e modelo de cobrança por invocação.</p>
+                    <div class="tech-tags">
+                        <span class="tag">Lambda</span>
+                        <span class="tag">API Gateway</span>
+                        <span class="tag">DynamoDB</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Serverless</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://github.com/lucaspenhoela-personal/serverless-tasks-api" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-header">
+                        <h3>Monitoramento e Alertas com CloudWatch</h3>
+                        <span class="status status-done">Concluído</span>
+                    </div>
+                    <p>Métricas customizadas (CPU, RAM, disco) via CloudWatch Agent, logs centralizados do Nginx, alarmes por email via SNS e dashboard próprio — validado com teste de estresse para disparar os alertas.</p>
+                    <div class="tech-tags">
+                        <span class="tag">CloudWatch</span>
+                        <span class="tag">SNS</span>
+                        <span class="tag">IAM Roles</span>
+                        <span class="tag">CloudWatch Agent</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://github.com/lucaspenhoela-personal/cloudwatch-sns-alerting" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-header">
+                        <h3>Servidor Linux com Automação Bash</h3>
+                        <span class="status status-done">Concluído</span>
+                    </div>
+                    <p>Provisionamento automatizado de servidor Nginx em EC2 via user-data e script bash idempotente, com healthcheck agendado por cron e logs centralizados.</p>
+                    <div class="tech-tags">
+                        <span class="tag">EC2</span>
+                        <span class="tag">Ubuntu</span>
+                        <span class="tag">Bash</span>
+                        <span class="tag">Nginx</span>
+                        <span class="tag">systemd</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://github.com/lucaspenhoela-personal/ec2-nginx-bootstrap" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-header">
+                        <h3>Infraestrutura como Código com Terraform</h3>
+                        <span class="status status-done">Concluído</span>
+                    </div>
+                    <p>O servidor web do projeto anterior descrito inteiramente em Terraform (HCL), com variables, outputs e o workflow init / plan / apply / destroy — a transição de provisionamento manual para declarativo.</p>
+                    <div class="tech-tags">
+                        <span class="tag">Terraform</span>
+                        <span class="tag">HCL</span>
+                        <span class="tag">AWS Provider</span>
+                        <span class="tag">IaC</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://github.com/lucaspenhoela-personal/projeto-3-terraform" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-header">
+                        <h3>Site Estático em S3 + CloudFront</h3>
+                        <span class="status status-done">Concluído</span>
+                    </div>
+                    <p>Hospedagem de site estático na AWS com distribuição global via CDN, HTTPS automático e custo zero. Este próprio portfólio está hospedado dessa forma.</p>
+                    <div class="tech-tags">
+                        <span class="tag">AWS S3</span>
+                        <span class="tag">CloudFront</span>
+                        <span class="tag">IAM</span>
+                        <span class="tag">AWS CLI</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://github.com/lucaspenhoela-personal/static-site-s3-cloudfront" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
+                    </div>
+                </article>
+            </div>
         </section>
     </main>
 
