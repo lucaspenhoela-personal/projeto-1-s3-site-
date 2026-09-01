@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ddwy83wd54lne.cloudfront.net/sitemap.xml

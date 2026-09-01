@@ -1,294 +1,685 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfólio de Lucas Ribeiro Penhoela - Cloud e DevOps com AWS, Terraform, Kubernetes, Python e automação Linux. 10 projetos práticos com infraestrutura versionada.">
-    <meta name="author" content="Lucas Ribeiro Penhoela">
-    <title>Lucas Ribeiro Penhoela | Cloud &amp; DevOps</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Ribeiro Penhoela — Cloud &amp; DevOps</title>
+<meta name="description" content="Infraestrutura AWS em código: dez repositórios públicos com Terraform, Kubernetes, CI/CD por OIDC e observabilidade, com as decisões documentadas.">
+<meta name="author" content="Lucas Ribeiro Penhoela">
+<link rel="canonical" href="https://ddwy83wd54lne.cloudfront.net/">
+<meta name="theme-color" content="#0a1119">
 
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Lucas Ribeiro Penhoela | Cloud &amp; DevOps">
-    <meta property="og:description" content="AWS, Terraform, Kubernetes e automação Linux — 10 projetos práticos com infraestrutura versionada em Git.">
-    <meta property="og:url" content="https://ddwy83wd54lne.cloudfront.net/">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Lucas Ribeiro Penhoela — Cloud &amp; DevOps">
+<meta property="og:description" content="Dez repositórios públicos de infraestrutura AWS em código: organização multi-conta, rede em três camadas, auditoria de custo, Kubernetes e observabilidade.">
+<meta property="og:url" content="https://ddwy83wd54lne.cloudfront.net/">
+<meta property="profile:first_name" content="Lucas">
+<meta property="profile:last_name" content="Ribeiro Penhoela">
+<meta property="profile:username" content="lucaspenhoela-personal">
 
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23232f3e'/%3E%3Ctext x='50' y='70' font-size='58' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23ff9900'%3EL%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1119'/%3E%3Ctext x='32' y='45' font-size='36' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='%232e9bf0'%3EL%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <h1>Lucas Ribeiro Penhoela</h1>
-            <p class="subtitle">Cloud &amp; DevOps</p>
-            <p class="tagline">AWS · Terraform · Kubernetes · Linux · Python</p>
-            <nav class="contact-links">
-                <a href="https://github.com/lucaspenhoela-personal" target="_blank" rel="noopener" class="contact-btn">
-                    <span class="icon">⚡</span> GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/lucas-ribeiro-penhoela-a4b429258" target="_blank" rel="noopener" class="contact-btn">
-                    <span class="icon">💼</span> LinkedIn
-                </a>
-                <a href="#projetos" class="contact-btn">
-                    <span class="icon">📦</span> Projetos
-                </a>
-            </nav>
-            <ul class="stats">
-                <li><strong>10</strong><span>projetos públicos</span></li>
-                <li><strong>IaC</strong><span>Terraform &amp; Bash</span></li>
-                <li><strong>$0</strong><span>custo recorrente</span></li>
-            </ul>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ah" viewBox="0 0 8 8" refX="7.2" refY="4" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse">
+      <path d="M0 0.7 L7.4 4 L0 7.3 Z" class="dg-arrow"></path>
+    </marker>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.62-2.81 5.64-5.49 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 22.29 24 17.8 24 12.5 24 5.87 18.63.5 12 .5Z"></path>
+    </symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24">
+      <path d="M4.98 3.5a2.5 2.5 0 1 1-.02 5 2.5 2.5 0 0 1 .02-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.81V21H9V9Z"></path>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <path d="M3.2 5.8h17.6v12.4H3.2z"></path>
+      <path d="M3.8 6.4 12 12.5l8.2-6.1"></path>
+    </symbol>
+  </defs>
+</svg>
+
+<nav class="nav" aria-label="Navegação principal">
+  <div class="shell nav__inner">
+    <a class="nav__brand" href="#inicio">Lucas<span>.</span></a>
+    <ul class="nav__links">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#perfil">Perfil</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <div class="nav__icons">
+      <a class="iconbtn" href="https://github.com/lucaspenhoela-personal" rel="noopener noreferrer" aria-label="GitHub de Lucas Ribeiro Penhoela">
+        <svg aria-hidden="true"><use href="#i-github"></use></svg>
+      </a>
+      <a class="iconbtn" href="https://www.linkedin.com/in/lucas-ribeiro-penhoela-a4b429258" rel="noopener noreferrer" aria-label="LinkedIn de Lucas Ribeiro Penhoela">
+        <svg aria-hidden="true"><use href="#i-linkedin"></use></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="shell hero__inner">
+    <div>
+      <p class="hero__hi rise">Olá, eu sou o</p>
+      <h1 class="rise rise--2">Lucas Ribeiro Penhoela</h1>
+      <p class="hero__role rise rise--3">Cloud &amp; DevOps · AWS</p>
+      <p class="hero__lead rise rise--4">
+        Provisiono e opero infraestrutura na AWS descrita em código: rede, computação,
+        entrega contínua e observabilidade. Dez repositórios públicos, cada um com a
+        arquitetura, as decisões e os problemas que apareceram no caminho.
+      </p>
+      <div class="hero__cta rise rise--5">
+        <a class="btn btn--solid" href="#projetos">Ver projetos</a>
+        <a class="btn btn--ghost" href="#contato">Falar comigo</a>
+      </div>
+      <div class="hero__social rise rise--6">
+        <span class="label">Onde me achar</span>
+        <!-- TROCAR: substituir troque@este-email.com pelo endereço real, aqui e na seção de Contato. -->
+        <a class="iconbtn" href="mailto:troque@este-email.com" aria-label="Mandar e-mail">
+          <svg class="ico--stroke" aria-hidden="true"><use href="#i-mail"></use></svg>
+        </a>
+        <a class="iconbtn" href="https://github.com/lucaspenhoela-personal" rel="noopener noreferrer" aria-label="Perfil no GitHub">
+          <svg aria-hidden="true"><use href="#i-github"></use></svg>
+        </a>
+        <a class="iconbtn" href="https://www.linkedin.com/in/lucas-ribeiro-penhoela-a4b429258" rel="noopener noreferrer" aria-label="Perfil no LinkedIn">
+          <svg aria-hidden="true"><use href="#i-linkedin"></use></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__panel rise rise--6">
+      <div class="shot">
+        <!-- FOTO: salve o arquivo em site/foto.jpg e troque as duas linhas abaixo por:
+             <img class="shot__img" src="foto.jpg" alt="Lucas Ribeiro Penhoela" width="900" height="934">
+             O recorte e o tratamento azul já são aplicados pelo CSS. -->
+        <div class="shot__grid" aria-hidden="true"></div>
+        <span class="shot__mono" aria-hidden="true">LP</span>
+      </div>
+
+      <figure class="hero__card">
+        <svg class="dg" viewBox="0 0 340 120" role="img" aria-labelledby="d0t" aria-describedby="d0d">
+          <title id="d0t">Fluxo de deploy deste site</title>
+          <desc id="d0d">Um push na branch main dispara o GitHub Actions, que autentica no AWS STS por OIDC, recebe credenciais temporárias e publica os arquivos no S3 com invalidação no CloudFront.</desc>
+
+          <rect class="dg-bound" x="4" y="58" width="332" height="54" rx="2"></rect>
+          <text class="dg-t--bound" x="10" y="53">AWS · us-east-1</text>
+
+          <rect class="dg-box" x="4" y="6" width="118" height="26" rx="2"></rect>
+          <text class="dg-t" x="63" y="23" text-anchor="middle">push na main</text>
+
+          <rect class="dg-box" x="196" y="4" width="140" height="32" rx="2"></rect>
+          <text class="dg-t" x="266" y="18" text-anchor="middle">GitHub Actions</text>
+          <text class="dg-t--sub" x="266" y="30" text-anchor="middle">deploy.yml</text>
+
+          <rect class="dg-box--tint" x="196" y="70" width="140" height="32" rx="2"></rect>
+          <text class="dg-t" x="266" y="84" text-anchor="middle">AWS STS</text>
+          <text class="dg-t--sub" x="266" y="96" text-anchor="middle">credencial temporária</text>
+
+          <rect class="dg-box" x="10" y="72" width="150" height="28" rx="2"></rect>
+          <text class="dg-t" x="85" y="90" text-anchor="middle">S3 + CloudFront</text>
+
+          <line class="dg-edge" x1="126" y1="20" x2="192" y2="20" marker-end="url(#ah)"></line>
+          <line class="dg-edge" x1="266" y1="36" x2="266" y2="66" marker-end="url(#ah)"></line>
+          <text class="dg-t--sub" x="273" y="52">OIDC</text>
+          <line class="dg-edge" x1="192" y1="86" x2="164" y2="86" marker-end="url(#ah)"></line>
+        </svg>
+        <figcaption>
+          O deploy deste próprio site: cada push na main assume uma role via OIDC e recebe
+          credenciais temporárias. Não existe access key no repositório.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+  <section class="section" id="perfil">
+    <div class="shell">
+      <div class="head">
+        <p class="eyebrow">Perfil</p>
+        <h2>Como eu trabalho</h2>
+      </div>
+      <div class="about">
+        <div class="about__text">
+          <p>
+            Meu trabalho é infraestrutura: subir ambientes na AWS, descrever tudo em
+            Terraform, automatizar o que se repete e deixar rastro para quem vier depois.
+            Prefiro resolver um problema uma vez, em código, a repetir a solução à mão.
+          </p>
+          <p>
+            Os projetos abaixo cobrem o caminho de um servidor provisionado à mão até uma
+            organização multi-conta com guardrails: rede em três camadas, Kubernetes,
+            serverless, observabilidade e auditoria de custo. Foram dimensionados para o
+            Free Tier e destruídos depois da validação, então nenhum deles está gastando
+            nada agora.
+          </p>
+          <p>
+            Cada README tem uma seção de decisões técnicas e outra com os problemas que
+            apareceram. Onde alguma parte foi feita no console em vez de em código, o README
+            diz qual parte. Prefiro isso a vender automação que não existe.
+          </p>
         </div>
-    </header>
 
-    <main>
-        <section class="about">
-            <h2>Sobre mim</h2>
-            <p>
-                Profissional de Cloud Computing com experiência prática em ambientes AWS,
-                administração Linux e automação de infraestrutura. Foco em construir soluções
-                escaláveis, seguras e versionadas via código (Infrastructure as Code).
-            </p>
-            <p>
-                O portfólio abaixo cobre desde provisionamento com Terraform e pipelines CI/CD
-                com autenticação OIDC até arquiteturas serverless, orquestração com Kubernetes,
-                observabilidade e auditoria automatizada de custos e segurança (FinOps e
-                Compliance). Todos os projetos são reprodutíveis, documentados com as decisões
-                técnicas por trás de cada escolha e desenhados para rodar dentro do Free Tier.
-            </p>
-        </section>
-
-        <section class="skills">
-            <h2>Tecnologias</h2>
-            <div class="skill-grid">
-                <div class="skill-card">
-                    <h3>Cloud (AWS)</h3>
-                    <ul>
-                        <li>EC2, S3, VPC, IAM</li>
-                        <li>ALB, Auto Scaling, RDS</li>
-                        <li>Lambda, API Gateway, DynamoDB</li>
-                        <li>CloudFront, CloudWatch, SNS</li>
-                        <li>Organizations, SCPs, Identity Center</li>
-                    </ul>
-                </div>
-                <div class="skill-card">
-                    <h3>Infra &amp; IaC</h3>
-                    <ul>
-                        <li>Terraform (módulos, environments)</li>
-                        <li>Linux (Ubuntu), Nginx</li>
-                        <li>Bash scripting, systemd, cron</li>
-                        <li>Docker</li>
-                        <li>Kubernetes, Kustomize, HPA</li>
-                    </ul>
-                </div>
-                <div class="skill-card">
-                    <h3>DevOps &amp; Automação</h3>
-                    <ul>
-                        <li>Git / GitHub</li>
-                        <li>GitHub Actions (CI/CD, OIDC)</li>
-                        <li>Python + boto3</li>
-                        <li>Observabilidade, logs e alertas</li>
-                        <li>FinOps e Well-Architected Review</li>
-                    </ul>
-                </div>
+        <div class="facts">
+          <h3 class="facts__t">O que tem em cada repositório</h3>
+          <dl>
+            <div class="facts__row">
+              <dt>Arquitetura</dt>
+              <dd>diagrama e fluxo</dd>
             </div>
-        </section>
-
-        <section class="projects" id="projetos">
-            <h2>Projetos do Portfólio</h2>
-            <p class="section-intro">
-                Dez projetos públicos, do provisionamento básico à plataforma multi-conta.
-                Cada repositório traz arquitetura, decisões técnicas e os problemas enfrentados.
-            </p>
-
-            <div class="project-grid">
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3>Landing Zone Multi-Conta + Review por IA</h3>
-                        <span class="status status-done">Concluído</span>
-                    </div>
-                    <p>Plataforma multi-conta com AWS Organizations, OUs, guardrails via SCPs e IAM Identity Center. Um motor em Python lê o inventário por chamadas read-only e gera uma revisão contra os 6 pilares do Well-Architected, com riscos priorizados.</p>
-                    <div class="tech-tags">
-                        <span class="tag">Organizations</span>
-                        <span class="tag">SCPs</span>
-                        <span class="tag">Identity Center</span>
-                        <span class="tag">Terraform</span>
-                        <span class="tag">Python</span>
-                        <span class="tag">boto3</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/lucaspenhoela-personal/aws-landing-zone-ai-review" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
-                        <a href="aws-landing-zone-ai-review/index.html" class="project-link project-link-demo">Página interativa →</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3>VPC 3-Tier em Terraform</h3>
-                        <span class="status status-done">Concluído</span>
-                    </div>
-                    <p>Rede de três camadas completa em Terraform modularizado: subnets públicas e privadas em múltiplas AZs, ALB, Auto Scaling Group de EC2 e RDS na camada de dados, com separação por environments.</p>
-                    <div class="tech-tags">
-                        <span class="tag">Terraform</span>
-                        <span class="tag">VPC</span>
-                        <span class="tag">ALB</span>
-                        <span class="tag">Auto Scaling</span>
-                        <span class="tag">RDS</span>
-                        <span class="tag">Multi-AZ</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/lucaspenhoela-personal/aws-vpc-3tier-terraform" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3>AWS Guardian — FinOps &amp; Compliance</h3>
-                        <span class="status status-done">Concluído</span>
-                    </div>
-                    <p>Auditor automatizado em Python que varre a conta AWS buscando desperdício de custo (recursos órfãos, volumes e IPs ociosos) e desvios de segurança, gerando relatório priorizado. Roda com política IAM de permissão mínima.</p>
-                    <div class="tech-tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">boto3</span>
-                        <span class="tag">FinOps</span>
-                        <span class="tag">IAM</span>
-                        <span class="tag">Compliance</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/lucaspenhoela-personal/aws-guardian" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3>API em Kubernetes com Kustomize</h3>
-                        <span class="status status-done">Concluído</span>
-                    </div>
-                    <p>API FastAPI com Redis empacotada para Kubernetes usando Kustomize (base + overlays por ambiente), HPA para escala automática, Ingress e pipeline de CI que sobe um cluster kind e roda smoke test a cada push.</p>
-                    <div class="tech-tags">
-                        <span class="tag">Kubernetes</span>
-                        <span class="tag">Kustomize</span>
-                        <span class="tag">FastAPI</span>
-                        <span class="tag">Redis</span>
-                        <span class="tag">Docker</span>
-                        <span class="tag">HPA</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/lucaspenhoela-personal/k8s-fastapi-kustomize" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3>Pipeline CI/CD com OIDC</h3>
-                        <span class="status status-done">Concluído</span>
-                    </div>
-                    <p>Deploy automatizado para S3 via GitHub Actions autenticando por OIDC — sem access keys de longa duração no repositório. O workflow assume uma role IAM temporária a cada execução.</p>
-                    <div class="tech-tags">
-                        <span class="tag">GitHub Actions</span>
-                        <span class="tag">OIDC</span>
-                        <span class="tag">IAM</span>
-                        <span class="tag">S3</span>
-                        <span class="tag">CI/CD</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/lucaspenhoela-personal/site-cicd" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
-                        <a href="http://site-cicd-lucasribeiro.s3-website-us-east-1.amazonaws.com/" target="_blank" rel="noopener" class="project-link project-link-demo">Demo ao vivo →</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3>API REST Serverless</h3>
-                        <span class="status status-done">Concluído</span>
-                    </div>
-                    <p>API de tarefas sem servidor com AWS Lambda, API Gateway e DynamoDB, incluindo definição de infraestrutura e testes. Estudo prático de arquitetura serverless e modelo de cobrança por invocação.</p>
-                    <div class="tech-tags">
-                        <span class="tag">Lambda</span>
-                        <span class="tag">API Gateway</span>
-                        <span class="tag">DynamoDB</span>
-                        <span class="tag">Python</span>
-                        <span class="tag">Serverless</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/lucaspenhoela-personal/serverless-tasks-api" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3>Monitoramento e Alertas com CloudWatch</h3>
-                        <span class="status status-done">Concluído</span>
-                    </div>
-                    <p>Métricas customizadas (CPU, RAM, disco) via CloudWatch Agent, logs centralizados do Nginx, alarmes por email via SNS e dashboard próprio — validado com teste de estresse para disparar os alertas.</p>
-                    <div class="tech-tags">
-                        <span class="tag">CloudWatch</span>
-                        <span class="tag">SNS</span>
-                        <span class="tag">IAM Roles</span>
-                        <span class="tag">CloudWatch Agent</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/lucaspenhoela-personal/cloudwatch-sns-alerting" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3>Servidor Linux com Automação Bash</h3>
-                        <span class="status status-done">Concluído</span>
-                    </div>
-                    <p>Provisionamento automatizado de servidor Nginx em EC2 via user-data e script bash idempotente, com healthcheck agendado por cron e logs centralizados.</p>
-                    <div class="tech-tags">
-                        <span class="tag">EC2</span>
-                        <span class="tag">Ubuntu</span>
-                        <span class="tag">Bash</span>
-                        <span class="tag">Nginx</span>
-                        <span class="tag">systemd</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/lucaspenhoela-personal/ec2-nginx-bootstrap" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3>Infraestrutura como Código com Terraform</h3>
-                        <span class="status status-done">Concluído</span>
-                    </div>
-                    <p>O servidor web do projeto anterior descrito inteiramente em Terraform (HCL), com variables, outputs e o workflow init / plan / apply / destroy — a transição de provisionamento manual para declarativo.</p>
-                    <div class="tech-tags">
-                        <span class="tag">Terraform</span>
-                        <span class="tag">HCL</span>
-                        <span class="tag">AWS Provider</span>
-                        <span class="tag">IaC</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/lucaspenhoela-personal/terraform-ec2-webserver" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3>Site Estático em S3 + CloudFront</h3>
-                        <span class="status status-done">Concluído</span>
-                    </div>
-                    <p>Hospedagem de site estático na AWS com distribuição global via CDN, HTTPS automático e custo zero. Este próprio portfólio está hospedado dessa forma.</p>
-                    <div class="tech-tags">
-                        <span class="tag">AWS S3</span>
-                        <span class="tag">CloudFront</span>
-                        <span class="tag">IAM</span>
-                        <span class="tag">AWS CLI</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/lucaspenhoela-personal/static-site-s3-cloudfront" target="_blank" rel="noopener" class="project-link">Ver no GitHub →</a>
-                    </div>
-                </article>
+            <div class="facts__row">
+              <dt>Decisões</dt>
+              <dd>por que cada escolha</dd>
             </div>
-        </section>
-    </main>
+            <div class="facts__row">
+              <dt>Problemas</dt>
+              <dd>o que quebrou e a saída</dd>
+            </div>
+            <div class="facts__row">
+              <dt>Reprodução</dt>
+              <dd>comandos, e o que foi manual</dd>
+            </div>
+            <div class="facts__row">
+              <dt>Custo</dt>
+              <dd>estimativa mensal</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <footer>
-        <p>Hospedado em AWS S3 + CloudFront · Infraestrutura versionada em Git</p>
-        <p class="copyright">© 2026 Lucas Ribeiro Penhoela</p>
-    </footer>
+  <section class="section" id="stack">
+    <div class="shell">
+      <div class="head">
+        <p class="eyebrow">Stack</p>
+        <h2>Com o que eu construo</h2>
+        <p>Ferramentas que aparecem nos repositórios abaixo, não uma lista de intenções.</p>
+      </div>
+
+      <div class="stack">
+        <article class="panel">
+          <svg class="panel__ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 18h10a3.5 3.5 0 0 0 .4-6.98A5.5 5.5 0 0 0 6.9 9.6A3.7 3.7 0 0 0 7 18Z"></path>
+          </svg>
+          <h3>AWS</h3>
+          <ul>
+            <li>EC2 · S3 · VPC · IAM</li>
+            <li>ALB · Auto Scaling · RDS</li>
+            <li>Lambda · API Gateway · DynamoDB</li>
+            <li>CloudFront · CloudWatch · SNS</li>
+            <li>Organizations · SCPs · Identity Center</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <svg class="panel__ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4 4 8l8 4 8-4-8-4Z"></path>
+            <path d="M4 12l8 4 8-4"></path>
+            <path d="M4 16.4l8 4 8-4"></path>
+          </svg>
+          <h3>Infra e IaC</h3>
+          <ul>
+            <li>Terraform: módulos e environments</li>
+            <li>backend remoto S3 + lock DynamoDB</li>
+            <li>VPC multi-AZ · security groups</li>
+            <li>Linux Ubuntu · Nginx · systemd</li>
+            <li>Bash idempotente · user-data</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <svg class="panel__ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"></path>
+            <path d="M4 7l8 4 8-4"></path>
+            <path d="M12 11v10"></path>
+          </svg>
+          <h3>Contêineres e entrega</h3>
+          <ul>
+            <li>Docker</li>
+            <li>Kubernetes · Kustomize · HPA</li>
+            <li>cluster kind dentro do CI</li>
+            <li>GitHub Actions · OIDC</li>
+            <li>deploy sem chave estática</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <svg class="panel__ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9a8 8 0 0 1 13.6-3.6L20 8"></path>
+            <path d="M20 4v4h-4"></path>
+            <path d="M20 15a8 8 0 0 1-13.6 3.6L4 16"></path>
+            <path d="M4 20v-4h4"></path>
+          </svg>
+          <h3>Automação e FinOps</h3>
+          <ul>
+            <li>Python · boto3 · varredura multi-região</li>
+            <li>CloudWatch Agent · métricas próprias</li>
+            <li>alarmes por SNS · logs centralizados</li>
+            <li>Well-Architected Review</li>
+            <li>auditoria de custo e de configuração</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projetos">
+    <div class="shell">
+      <div class="head">
+        <p class="eyebrow">Projetos</p>
+        <h2>Três que mostram como eu penso um sistema</h2>
+        <p>Os diagramas são das implementações que estão nos repositórios.</p>
+      </div>
+
+      <div class="feat">
+        <article class="feat__item">
+          <div>
+            <p class="feat__tag">Governança</p>
+            <h3>Landing zone multi-conta com revisão automatizada</h3>
+            <p>
+              Uma landing zone multi-conta desenhada em Terraform: conta de gestão, OUs de
+              Segurança e Workloads, cinco contas membro e duas SCPs. Uma nega qualquer
+              região fora da lista aprovada, a outra impede parar ou apagar trilha do
+              CloudTrail. As SCPs são anexadas no nível da OU, nunca conta por conta, e o
+              acesso é federado por um permission set somente-leitura no Identity Center.
+            </p>
+            <p>
+              Junto vem um motor em Python que coleta o inventário de uma conta real com
+              chamadas read-only, manda para um LLM e valida a resposta: cada finding passa
+              por um schema fechado e é descartado se não passar. A amostra versionada tem
+              12 findings, cobrindo os seis pilares do Well-Architected. O Terraform aqui é
+              a planta, não uma organização em operação.
+            </p>
+            <p class="feat__stack">Terraform · Organizations · SCPs · Identity Center · Python · boto3</p>
+            <div class="feat__links">
+              <a class="btn btn--solid btn--sm" href="https://github.com/lucaspenhoela-personal/aws-landing-zone-ai-review" rel="noopener noreferrer" aria-label="Repositório da landing zone multi-conta">Repositório</a>
+              <a class="btn btn--ghost btn--sm" href="aws-landing-zone-ai-review/index.html">Página do projeto</a>
+            </div>
+          </div>
+          <figure class="feat__fig">
+            <svg class="dg" viewBox="0 0 320 196" role="img" aria-labelledby="d1t" aria-describedby="d1d">
+              <title id="d1t">Estrutura da landing zone e do motor de revisão</title>
+              <desc id="d1d">A conta de gestão organiza a OU de Segurança, com as contas security e log-archive, e a OU de Workloads, com prod, staging e sandbox. Cada OU recebe uma SCP. Um coletor em Python lê o inventário por chamadas somente leitura e passa para o LLM, cuja resposta é validada contra um schema antes de virar relatório.</desc>
+
+              <rect class="dg-bound" x="4" y="18" width="312" height="126" rx="2"></rect>
+              <text class="dg-t--bound" x="10" y="13">AWS Organizations</text>
+
+              <rect class="dg-box--tint" x="100" y="28" width="120" height="26" rx="2"></rect>
+              <text class="dg-t" x="160" y="45" text-anchor="middle">conta de gestão</text>
+
+              <line class="dg-edge" x1="160" y1="54" x2="160" y2="64"></line>
+              <line class="dg-edge" x1="70" y1="64" x2="250" y2="64"></line>
+              <line class="dg-edge" x1="70" y1="64" x2="70" y2="74" marker-end="url(#ah)"></line>
+              <line class="dg-edge" x1="250" y1="64" x2="250" y2="74" marker-end="url(#ah)"></line>
+
+              <rect class="dg-box" x="8" y="76" width="124" height="32" rx="2"></rect>
+              <text class="dg-t" x="70" y="90" text-anchor="middle">OU Segurança</text>
+              <text class="dg-t--sub" x="70" y="102" text-anchor="middle">SCP CloudTrail</text>
+
+              <rect class="dg-box" x="188" y="76" width="124" height="32" rx="2"></rect>
+              <text class="dg-t" x="250" y="90" text-anchor="middle">OU Workloads</text>
+              <text class="dg-t--sub" x="250" y="102" text-anchor="middle">SCP de região</text>
+
+              <line class="dg-edge" x1="70" y1="108" x2="70" y2="114" marker-end="url(#ah)"></line>
+              <line class="dg-edge" x1="250" y1="108" x2="250" y2="114" marker-end="url(#ah)"></line>
+
+              <rect class="dg-box" x="16" y="116" width="108" height="26" rx="2"></rect>
+              <text class="dg-t--sub" x="70" y="126" text-anchor="middle">security</text>
+              <text class="dg-t--sub" x="70" y="137" text-anchor="middle">log-archive</text>
+
+              <rect class="dg-box" x="196" y="116" width="108" height="26" rx="2"></rect>
+              <text class="dg-t--sub" x="250" y="126" text-anchor="middle">prod · staging</text>
+              <text class="dg-t--sub" x="250" y="137" text-anchor="middle">sandbox</text>
+
+              <line class="dg-edge--soft" x1="70" y1="144" x2="70" y2="157" marker-end="url(#ah)"></line>
+
+              <rect class="dg-box" x="4" y="160" width="146" height="32" rx="2"></rect>
+              <text class="dg-t" x="77" y="174" text-anchor="middle">coletor boto3</text>
+              <text class="dg-t--sub" x="77" y="186" text-anchor="middle">somente leitura</text>
+
+              <line class="dg-edge" x1="154" y1="176" x2="170" y2="176" marker-end="url(#ah)"></line>
+
+              <rect class="dg-box--tint" x="174" y="160" width="142" height="32" rx="2"></rect>
+              <text class="dg-t" x="245" y="174" text-anchor="middle">LLM + validação</text>
+              <text class="dg-t--sub" x="245" y="186" text-anchor="middle">12 findings</text>
+            </svg>
+          </figure>
+        </article>
+
+        <article class="feat__item">
+          <div>
+            <p class="feat__tag">Rede</p>
+            <h3>VPC em três camadas com Terraform modular</h3>
+            <p>
+              Uma VPC 10.0.0.0/16 em cinco módulos Terraform: seis subnets em duas zonas de
+              disponibilidade, Application Load Balancer na borda, Auto Scaling Group de
+              t3.micro nas subnets privadas e RDS MySQL 8.0 com storage criptografado na
+              camada de dados. O state fica em backend remoto no S3 com lock em DynamoDB, e
+              o CI roda fmt, validate e tfsec a cada pull request.
+            </p>
+            <p>
+              O RDS é single-AZ para caber no Free Tier, e o ambiente foi destruído depois
+              da validação. O repositório entrega a planta e as evidências, não uma
+              infraestrutura ligada.
+            </p>
+            <p class="feat__stack">Terraform · 5 módulos · VPC · ALB · Auto Scaling · RDS MySQL · backend S3</p>
+            <div class="feat__links">
+              <a class="btn btn--solid btn--sm" href="https://github.com/lucaspenhoela-personal/aws-vpc-3tier-terraform" rel="noopener noreferrer" aria-label="Repositório da VPC em três camadas">Repositório</a>
+            </div>
+          </div>
+          <figure class="feat__fig">
+            <svg class="dg" viewBox="0 0 320 190" role="img" aria-labelledby="d2t" aria-describedby="d2d">
+              <title id="d2t">Rede em três camadas na AWS</title>
+              <desc id="d2d">O tráfego da internet chega no Application Load Balancer em subnets públicas distribuídas em duas zonas de disponibilidade, segue para instâncias EC2 t3.micro em Auto Scaling nas subnets privadas e termina em um RDS MySQL single-AZ em subnet privada, com storage criptografado.</desc>
+
+              <text class="dg-t" x="160" y="10" text-anchor="middle">internet</text>
+              <line class="dg-edge" x1="160" y1="15" x2="160" y2="32" marker-end="url(#ah)"></line>
+
+              <rect class="dg-bound" x="4" y="24" width="312" height="148" rx="2"></rect>
+              <text class="dg-t--bound" x="10" y="19">VPC 10.0.0.0/16</text>
+
+              <rect class="dg-box--tint" x="20" y="36" width="280" height="30" rx="2"></rect>
+              <text class="dg-t" x="160" y="50" text-anchor="middle">Application Load Balancer</text>
+              <text class="dg-t--sub" x="160" y="61" text-anchor="middle">subnets públicas · 2 AZ</text>
+
+              <line class="dg-edge" x1="88" y1="66" x2="88" y2="78" marker-end="url(#ah)"></line>
+              <line class="dg-edge" x1="232" y1="66" x2="232" y2="78" marker-end="url(#ah)"></line>
+
+              <rect class="dg-box" x="20" y="80" width="130" height="32" rx="2"></rect>
+              <text class="dg-t" x="85" y="94" text-anchor="middle">EC2 t3.micro</text>
+              <text class="dg-t--sub" x="85" y="106" text-anchor="middle">ASG · privada · AZ a</text>
+
+              <rect class="dg-box" x="170" y="80" width="130" height="32" rx="2"></rect>
+              <text class="dg-t" x="235" y="94" text-anchor="middle">EC2 t3.micro</text>
+              <text class="dg-t--sub" x="235" y="106" text-anchor="middle">ASG · privada · AZ b</text>
+
+              <line class="dg-edge" x1="85" y1="112" x2="85" y2="122"></line>
+              <line class="dg-edge" x1="235" y1="112" x2="235" y2="122"></line>
+              <line class="dg-edge" x1="85" y1="122" x2="235" y2="122"></line>
+              <line class="dg-edge" x1="160" y1="122" x2="160" y2="130" marker-end="url(#ah)"></line>
+
+              <rect class="dg-box" x="62" y="132" width="196" height="32" rx="2"></rect>
+              <text class="dg-t" x="160" y="146" text-anchor="middle">RDS MySQL 8.0</text>
+              <text class="dg-t--sub" x="160" y="158" text-anchor="middle">subnet privada · criptografado</text>
+
+              <text class="dg-t--bound" x="160" y="185" text-anchor="middle">single-AZ, dentro do Free Tier</text>
+            </svg>
+          </figure>
+        </article>
+
+        <article class="feat__item">
+          <div>
+            <p class="feat__tag">FinOps e segurança</p>
+            <h3>Auditoria de custo e configuração da conta AWS</h3>
+            <p>
+              Uma varredura em Python que percorre us-east-1, sa-east-1 e os serviços globais
+              procurando desperdício de custo, como volume órfão, IP elástico solto e recurso
+              parado, além de desvio de configuração. Calcula um score de saúde de 0 a 100
+              ponderado por severidade, quantifica o desperdício em dólares por mês e sai em
+              três formatos: JSON para integrar, CSV para analisar e um dashboard HTML para
+              mostrar.
+            </p>
+            <p>
+              Tem um <span lang="en">terraform-demo</span> que provisiona de propósito um
+              volume órfão, um IP solto e um security group aberto, só para provar que a
+              detecção pega. A separação entre coletor e checagem deixa a lógica testável
+              sem precisar de conta AWS.
+            </p>
+            <p class="feat__stack">Python · boto3 · multi-região · FinOps · IAM de permissão mínima</p>
+            <div class="feat__links">
+              <a class="btn btn--solid btn--sm" href="https://github.com/lucaspenhoela-personal/aws-guardian" rel="noopener noreferrer" aria-label="Repositório da auditoria de custo e configuração">Repositório</a>
+            </div>
+          </div>
+          <figure class="feat__fig">
+            <svg class="dg" viewBox="0 0 320 200" role="img" aria-labelledby="d3t" aria-describedby="d3d">
+              <title id="d3t">Fluxo da varredura de custo e configuração</title>
+              <desc id="d3d">O coletor lê a conta AWS em us-east-1, sa-east-1 e nos serviços globais por chamadas somente leitura com boto3, as checagens avaliam os achados, e o resultado sai como score de 0 a 100 e desperdício em dólares por mês, exportado em JSON, CSV e dashboard HTML.</desc>
+
+              <rect class="dg-bound" x="4" y="18" width="312" height="46" rx="2"></rect>
+              <text class="dg-t--bound" x="10" y="13">conta AWS · somente leitura</text>
+
+              <rect class="dg-box" x="14" y="28" width="94" height="26" rx="2"></rect>
+              <text class="dg-t--sub" x="61" y="45" text-anchor="middle">us-east-1</text>
+              <rect class="dg-box" x="113" y="28" width="94" height="26" rx="2"></rect>
+              <text class="dg-t--sub" x="160" y="45" text-anchor="middle">sa-east-1</text>
+              <rect class="dg-box" x="212" y="28" width="94" height="26" rx="2"></rect>
+              <text class="dg-t--sub" x="259" y="45" text-anchor="middle">globais</text>
+
+              <line class="dg-edge" x1="160" y1="64" x2="160" y2="78" marker-end="url(#ah)"></line>
+              <text class="dg-t--sub" x="167" y="74">boto3</text>
+
+              <rect class="dg-box" x="4" y="80" width="146" height="28" rx="2"></rect>
+              <text class="dg-t" x="77" y="98" text-anchor="middle">coletor</text>
+
+              <rect class="dg-box" x="170" y="80" width="146" height="28" rx="2"></rect>
+              <text class="dg-t" x="243" y="98" text-anchor="middle">checagens</text>
+
+              <line class="dg-edge" x1="154" y1="94" x2="166" y2="94" marker-end="url(#ah)"></line>
+
+              <line class="dg-edge" x1="243" y1="108" x2="243" y2="118"></line>
+              <line class="dg-edge" x1="160" y1="118" x2="243" y2="118"></line>
+              <line class="dg-edge" x1="160" y1="118" x2="160" y2="124" marker-end="url(#ah)"></line>
+
+              <rect class="dg-box--tint" x="54" y="126" width="212" height="32" rx="2"></rect>
+              <text class="dg-t" x="160" y="140" text-anchor="middle">score 0 a 100</text>
+              <text class="dg-t--sub" x="160" y="152" text-anchor="middle">desperdício em US$ por mês</text>
+
+              <line class="dg-edge" x1="160" y1="158" x2="160" y2="166"></line>
+              <line class="dg-edge" x1="61" y1="166" x2="259" y2="166"></line>
+              <line class="dg-edge" x1="61" y1="166" x2="61" y2="172" marker-end="url(#ah)"></line>
+              <line class="dg-edge" x1="160" y1="166" x2="160" y2="172" marker-end="url(#ah)"></line>
+              <line class="dg-edge" x1="259" y1="166" x2="259" y2="172" marker-end="url(#ah)"></line>
+
+              <rect class="dg-box" x="14" y="174" width="94" height="26" rx="2"></rect>
+              <text class="dg-t" x="61" y="191" text-anchor="middle">JSON</text>
+              <rect class="dg-box" x="113" y="174" width="94" height="26" rx="2"></rect>
+              <text class="dg-t" x="160" y="191" text-anchor="middle">CSV</text>
+              <rect class="dg-box" x="212" y="174" width="94" height="26" rx="2"></rect>
+              <text class="dg-t" x="259" y="191" text-anchor="middle">HTML</text>
+            </svg>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="head">
+        <p class="eyebrow">Repositórios</p>
+        <h2>Os outros sete</h2>
+        <p>
+          Em ordem de construção, de maio a agosto de 2026. É a progressão de um servidor
+          feito à mão até auditoria automatizada da conta.
+        </p>
+      </div>
+
+      <ul class="repos" role="list">
+        <li class="repo">
+          <p class="repo__slug"><a href="https://github.com/lucaspenhoela-personal/ec2-nginx-bootstrap" rel="noopener noreferrer">ec2-nginx-bootstrap</a></p>
+          <p>
+            Nginx em EC2 provisionado por user-data e um script bash idempotente. O
+            healthcheck começou no cron e terminou em override de systemd, com
+            Restart=on-failure e RestartSec de 5s. O README explica por que o cron saiu.
+          </p>
+          <p class="repo__stack">EC2 · Ubuntu · Bash · Nginx · systemd</p>
+        </li>
+
+        <li class="repo">
+          <p class="repo__slug"><a href="https://github.com/lucaspenhoela-personal/terraform-ec2-webserver" rel="noopener noreferrer">terraform-ec2-webserver</a></p>
+          <p>
+            O mesmo servidor do projeto anterior, agora em HCL: variables, outputs, AMI
+            resolvida por data source e SSH liberado só para o meu IP. Usa a VPC default e
+            state local, e o README lista o que ficou de fora: módulos, workspaces e backend
+            remoto.
+          </p>
+          <p class="repo__stack">Terraform · HCL · AWS Provider</p>
+        </li>
+
+        <li class="repo">
+          <p class="repo__slug"><a href="https://github.com/lucaspenhoela-personal/static-site-s3-cloudfront" rel="noopener noreferrer">static-site-s3-cloudfront</a></p>
+          <p>
+            O código deste site. Bucket S3 como origem, CloudFront na frente, e o deploy por
+            GitHub Actions com OIDC: sync no bucket e invalidação da distribuição a cada push
+            na main. O certificado é o default do CloudFront; domínio próprio com ACM está na
+            lista de próximas iterações.
+          </p>
+          <p class="repo__stack">S3 · CloudFront · GitHub Actions · OIDC</p>
+        </li>
+
+        <li class="repo">
+          <p class="repo__slug"><a href="https://github.com/lucaspenhoela-personal/site-cicd" rel="noopener noreferrer">site-cicd</a></p>
+          <p>
+            Pipeline de deploy para S3 pelo GitHub Actions: o workflow assume uma role via
+            OIDC e recebe credenciais temporárias a cada execução, sem access key no
+            repositório. A role ainda usa uma policy gerenciada ampla; trocar por permissão
+            mínima está anotado no README.
+          </p>
+          <p class="repo__stack">GitHub Actions · OIDC · IAM · S3</p>
+          <p class="repo__links">
+            <a href="http://site-cicd-lucasribeiro.s3-website-us-east-1.amazonaws.com/" rel="noopener noreferrer">Ver publicado</a>
+            <span class="note">endpoint de website do S3, sem TLS</span>
+          </p>
+        </li>
+
+        <li class="repo">
+          <p class="repo__slug"><a href="https://github.com/lucaspenhoela-personal/cloudwatch-sns-alerting" rel="noopener noreferrer">cloudwatch-sns-alerting</a></p>
+          <p>
+            CloudWatch Agent publicando memória e disco no namespace Portfolio/EC2, logs do
+            Nginx em dois log groups com retenção de 7 dias, e quatro alarmes ligados a um
+            tópico SNS: CPU acima de 70%, memória acima de 80%, disco acima de 85% e
+            StatusCheckFailed. Validado com stress até o alarme disparar. Os alarmes e o
+            dashboard foram criados no console, não em código.
+          </p>
+          <p class="repo__stack">CloudWatch Agent · SNS · IAM Roles</p>
+        </li>
+
+        <li class="repo">
+          <p class="repo__slug"><a href="https://github.com/lucaspenhoela-personal/serverless-tasks-api" rel="noopener noreferrer">serverless-tasks-api</a></p>
+          <p>
+            API de tarefas em Lambda, API Gateway e DynamoDB. Estão versionados o handler em
+            Python, as policies IAM e as rotas documentadas; o API Gateway foi montado no
+            console, então o repositório não é deployável como está. É o mais antigo dos dez
+            e o que mais precisa de IaC.
+          </p>
+          <p class="repo__stack">Lambda · API Gateway · DynamoDB · Python</p>
+        </li>
+
+        <li class="repo">
+          <p class="repo__slug"><a href="https://github.com/lucaspenhoela-personal/k8s-fastapi-kustomize" rel="noopener noreferrer">k8s-fastapi-kustomize</a></p>
+          <p>
+            API FastAPI com Redis empacotada para Kubernetes com Kustomize: base de manifests
+            mais overlays por ambiente, Ingress na borda e HPA na base, removido no overlay
+            de dev. O CI sobe um cluster kind a cada push, instala o ingress-nginx e faz o
+            rollout. O <span lang="en">smoke test</span> ainda falha, e o badge de CI mostra
+            isso: o curl dispara no mesmo segundo em que o rollout termina, sem espera para o
+            Ingress sincronizar o endpoint. É o próximo ajuste.
+          </p>
+          <p class="repo__stack">Kubernetes · Kustomize · FastAPI · Redis · Docker · kind</p>
+        </li>
+
+        <li class="repo repo--cta">
+          <p class="repo__slug"><a href="https://github.com/lucaspenhoela-personal?tab=repositories" rel="noopener noreferrer">ver os dez no GitHub</a></p>
+          <p>Cada repositório com README, commits e histórico. É onde a conversa técnica começa.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="contato">
+    <div class="shell">
+      <div class="contact">
+        <div>
+          <p class="eyebrow">Contato</p>
+          <h2>Vamos conversar</h2>
+          <p>
+            Estou aberto a conversar sobre vagas e projetos de infraestrutura em nuvem.
+            E-mail é o caminho mais direto; o LinkedIn também funciona.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--solid" href="mailto:troque@este-email.com">Mandar e-mail</a>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/lucas-ribeiro-penhoela-a4b429258" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="contact__links">
+          <a class="contact__row" href="mailto:troque@este-email.com">
+            <span class="k"><svg class="ico--stroke" aria-hidden="true"><use href="#i-mail"></use></svg> E-mail</span>
+            <span class="v">troque@este-email.com</span>
+          </a>
+          <a class="contact__row" href="https://github.com/lucaspenhoela-personal" rel="noopener noreferrer">
+            <span class="k"><svg aria-hidden="true"><use href="#i-github"></use></svg> GitHub</span>
+            <span class="v">lucaspenhoela-personal</span>
+          </a>
+          <a class="contact__row" href="https://www.linkedin.com/in/lucas-ribeiro-penhoela-a4b429258" rel="noopener noreferrer">
+            <span class="k"><svg aria-hidden="true"><use href="#i-linkedin"></use></svg> LinkedIn</span>
+            <span class="v">lucas-ribeiro-penhoela</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot" aria-labelledby="rodape">
+  <div class="shell foot__inner">
+    <h2 id="rodape" class="foot__t">Sobre este site</h2>
+    <p>
+      HTML e CSS versionados no GitHub, sem framework e sem JavaScript. Publicado em um
+      bucket S3 e distribuído por CloudFront. Cada push na main dispara o deploy pelo
+      GitHub Actions, autenticado por OIDC.
+    </p>
+    <p>© 2026 Lucas Ribeiro Penhoela</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ddwy83wd54lne.cloudfront.net/#lucas",
+      "name": "Lucas Ribeiro Penhoela",
+      "jobTitle": "Cloud & DevOps",
+      "url": "https://ddwy83wd54lne.cloudfront.net/",
+      "sameAs": [
+        "https://github.com/lucaspenhoela-personal",
+        "https://www.linkedin.com/in/lucas-ribeiro-penhoela-a4b429258"
+      ],
+      "knowsAbout": [
+        "Amazon Web Services",
+        "Terraform",
+        "Infrastructure as Code",
+        "Kubernetes",
+        "Linux",
+        "CI/CD",
+        "Python",
+        "FinOps"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "url": "https://ddwy83wd54lne.cloudfront.net/",
+      "name": "Lucas Ribeiro Penhoela — Cloud & DevOps",
+      "inLanguage": "pt-BR",
+      "about": { "@id": "https://ddwy83wd54lne.cloudfront.net/#lucas" }
+    }
+  ]
+}
+</script>
 </body>
 </html>
