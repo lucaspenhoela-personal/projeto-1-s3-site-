@@ -28,9 +28,22 @@ jobs:
       # Sem --delete de propósito: o bucket também serve a página interativa
       # em /aws-landing-zone-ai-review/, que não vive neste repositório.
       # Um sync espelhado apagaria aquela pasta a cada deploy.
-      - name: Sincronizar arquivos com o bucket S3
+      #
+      # O --cache-control é obrigatório aqui. Sem ele o S3 não devolve o
+      # cabeçalho, o navegador aplica frescor heurístico e reusa o style.css
+      # antigo do disco sem revalidar: o visitante que já conhecia o site recebe
+      # o HTML novo com o CSS velho e a página sai quebrada. Com
+      # max-age=0,must-revalidate cada requisição revalida por ETag e volta 304
+      # do edge, que é barato para três arquivos e nunca serve conteúdo velho.
+      # cp --recursive em vez de sync: reenvia os quatro arquivos a cada deploy,
+      # então o cabeçalho vale para todos, inclusive os que não mudaram. Sync
+      # só sobe o que difere e deixaria objetos antigos sem Cache-Control para
+      # sempre. Vindo do disco local, o Content-Type é inferido da extensão
+      # corretamente, o que um cp de S3 para S3 com REPLACE não garante.
+      - name: Enviar arquivos para o bucket S3
         run: |
-          aws s3 sync ./site s3://portfolio-lucaspenhoela-2026
+          aws s3 cp ./site s3://portfolio-lucaspenhoela-2026 --recursive \
+            --cache-control "public,max-age=0,must-revalidate"
 
       - name: Invalidar cache do CloudFront
         run: |
